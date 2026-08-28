@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokédex</title>
+
+    <link rel="icon" type="image/png" href="./Recursos/Poké_Ball_icon.svg.png">
+    <link rel="stylesheet" href="./src/css/styles.css">
+    <link rel="icon" type="image/svg" href="./resources/Poké_Ball_icon.svg.png">
+
+</head>
+
+<body>
+
+    <main id="main">
+        <img src="./resources/Logo Pokedex-01.png" class="logo">
+        <img src="" alt="Imagen Pokémon" id="pokemon-img">
+        <h1 id="pokemon-name"></h1>
+        <p id="pokemon-id"></p>
+        <div class="types"></div>
+
+        <div class="buttons">
+            <button class="prev">PREVIO</button>
+            <button class="next">SIGUIENTE</button>
+        </div>
+    </main>
+
+    <div id="pokemon-modal" class="modal hidden">
+        <div class="modal-content">
+
+            <button type="button" id="close-modal" aria-label="Cerrar modal">&times;</button>
+
+            <h2 id="modal-name"></h2>
+
+            <div class="modal-body">
+
+                <div class="modal-left">
+                    <p id="modal-id" class="pokemon-id"></p>
+                    <img src="" alt="Imagen Modal Pokémon" id="modal-img">
+                    <div id="modal-types" class="types"></div>
+                </div>
+
+                <div class="modal-right">
+
+                    <div class="modal-info">
+                        <p><strong>ALTURA:</strong> <span id="modal-height"></span></p>
+                        <p><strong>PESO:</strong> <span id="modal-weight"></span></p>
+                        <p><strong>HABILIDADES:</strong> <span id="modal-abilities"></span></p>
+                    </div>
+
+                    <h3 class="stats-title">STATS</h3>
+                    <div id="modal-stats" class="modal-stats"></div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+
+</body>
+
+</html>

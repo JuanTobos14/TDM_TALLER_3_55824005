@@ -1,0 +1,470 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+    --img: 320px;
+    --rojo: #dc0a2d;
+    --negro: #111111;
+    --blanco: #ffffff;
+    --fuente-pixel: 'Press Start 2P', monospace;
+}
+
+body {
+    font-family: var(--fuente-pixel);
+    margin: 0;
+    background-color: var(--blanco);
+    color: var(--negro);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+/* Tipos */
+
+.type {
+    color: var(--blanco);
+}
+
+.type.normal {
+    background-color: #bdbdbd;
+    color: #000;
+}
+
+.type.electric {
+    background-color: #f7d02c;
+    color: #000;
+}
+
+.type.fire {
+    background-color: #ee8130;
+}
+
+.type.ground {
+    background-color: #e2bf65;
+}
+
+.type.rock {
+    background-color: #e9d5ab;
+    color: #000;
+}
+
+.type.water {
+    background-color: #6390f0;
+}
+
+.type.grass {
+    background-color: #7ac74c;
+}
+
+.type.bug {
+    background-color: #a6b91a;
+}
+
+.type.flying {
+    background-color: #a98ff3;
+}
+
+.type.ice {
+    background-color: #96d9d6;
+    color: #000;
+}
+
+.type.poison {
+    background-color: #a33ea1;
+}
+
+.type.fairy {
+    background-color: #d685ad;
+}
+
+.type.fighting {
+    background-color: #c22e28;
+}
+
+.type.psychic {
+    background-color: #f95587;
+}
+
+.type.steel {
+    background-color: #b7b7ce;
+}
+
+.type.ghost {
+    background-color: #735797;
+}
+
+.type.dark {
+    background-color: #705746;
+}
+
+.type.dragon {
+    background-color: #6f35fc;
+}
+
+/* Contenedor principal */
+
+#main {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    width: 100%;
+    max-width: 600px;
+    z-index: 1;
+    gap: 16px;
+}
+
+/* Logo */
+
+.logo {
+    width: 100%;
+    max-width: 300px;
+    margin-bottom: 10px;
+}
+
+#main::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: var(--bg-pokemon-url);
+    background-repeat: no-repeat;
+    background-size: auto 100vh;
+    background-position: center;
+    filter: blur(10px);
+    opacity: 0.15;
+    z-index: -1;
+    pointer-events: none;
+    transition: background-image 0.3s ease-in-out;
+}
+
+/* Información principal */
+
+#pokemon-id {
+    margin: 0;
+    font-size: 1rem;
+    color: #6c757d;
+}
+
+#pokemon-name {
+    margin: 0;
+    font-size: 1.6rem;
+    color: var(--negro);
+    text-transform: uppercase;
+    line-height: 1.2;
+}
+
+/* Animación */
+
+@keyframes highlightPulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Imagen principal */
+
+#pokemon-img {
+    width: var(--img);
+    height: auto;
+    margin: 0;
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.3s ease;
+    z-index: 2;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 0 8px var(--type-color));
+    animation: highlightPulse 1.2s ease-out 1;
+}
+
+#pokemon-img:hover {
+    transform: scale(1.05);
+    filter:
+        drop-shadow(0 0 15px var(--type-color))
+        drop-shadow(0 0 5px var(--type-color));
+}
+
+#pokemon-img:active {
+    opacity: 0.8;
+    transform: scale(0.95);
+    filter: drop-shadow(0 0 20px var(--type-color));
+}
+
+/* Tipos */
+
+.types {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    max-width: 280px;
+    justify-content: center;
+    margin: 0;
+}
+
+.types span {
+    flex: 1;
+    border-radius: 4px;
+    text-align: center;
+    padding: 8px 10px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-family: var(--fuente-pixel);
+}
+
+/* Botones */
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    width: 100%;
+    max-width: 360px;
+    margin-top: 8px;
+}
+
+.buttons button {
+    flex: 1;
+    cursor: pointer;
+    padding: 14px 16px;
+    color: var(--blanco);
+    border: 2px solid var(--negro);
+    border-radius: 4px;
+    background-color: var(--negro);
+    font-size: 0.75rem;
+    font-family: var(--fuente-pixel);
+    text-transform: uppercase;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    animation: highlightPulse 1.2s ease-out 1;
+}
+
+.buttons button:hover {
+    background-color: var(--rojo);
+    border-color: var(--rojo);
+}
+
+.buttons button:active {
+    transform: translate(2px, 2px);
+}
+
+/* Modal */
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    padding: 16px;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    color: var(--blanco);
+    width: 100%;
+    max-width: 600px;
+    max-height: 95vh;
+    overflow-y: auto;
+    position: relative;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+/* Título modal */
+
+#modal-name {
+    text-align: center;
+    font-size: 1.3rem;
+    margin: 0 0 16px;
+    color: var(--blanco);
+    text-transform: uppercase;
+}
+
+/* Botón cerrar */
+
+#close-modal {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-size: 1.4rem;
+    cursor: pointer;
+    background: none;
+    border: none;
+    color: var(--rojo);
+    transition: opacity 0.2s;
+    line-height: 1;
+    font-family: var(--fuente-pixel);
+    font-weight: bolder;
+}
+
+#close-modal:hover {
+    opacity: 1;
+}
+
+/* Cuerpo modal */
+
+.modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+    width: 100%;
+}
+
+.modal-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+/* Imagen modal */
+
+#modal-img {
+    width: var(--img);
+    height: auto;
+    object-fit: contain;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 12px;
+    filter: drop-shadow(0 0 12px var(--type-color));
+    transition: filter 0.3s ease;
+}
+
+#modal-id {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0;
+}
+
+/* Información modal */
+
+.modal-right {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.modal-right .stats-title {
+    text-align: center;
+    margin: 6px 0 0;
+    color: var(--blanco);
+    font-size: 0.85rem;
+}
+
+.modal-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+}
+
+.modal-info p {
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin: 0;
+    color: var(--blanco);
+    font-size: 0.6rem;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.modal-info p strong {
+    color: var(--blanco);
+}
+
+/* Estadísticas */
+
+.modal-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background-color: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    padding: 16px 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.stat-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.62rem;
+}
+
+.stat-name {
+    width: 180px;
+    min-width: 180px;
+    text-align: left;
+    color: var(--blanco);
+    white-space: nowrap;
+}
+
+.stat-bar-container {
+    flex: 1;
+    height: 8px;
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.stat-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.3s ease-out;
+}
+
+.stat-value {
+    width: 32px;
+    min-width: 32px;
+    text-align: right;
+    font-weight: bold;
+    color: var(--blanco);
+}
+
+/* Tipos del modal */
+
+#modal-types {
+    margin: 2px 0 0;
+    display: flex;
+    width: 100%;
+    gap: 8px;
+    justify-content: center;
+}
+
+#modal-types span {
+    flex: 1;
+    text-align: center;
+    border-radius: 4px;
+    font-size: 0.6rem;
+    padding: 6px;
+}
